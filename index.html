@@ -10,7 +10,12 @@
 <meta name="theme-color" content="#03090d">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.png">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ClipRamp">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Montserrat:wght@500;700;900&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#06202b;--ink:#fff;--soft:#a9c6cf;--line:#1f4a5a;--field:#0d3341;--sun:#ff6b45;--yel:#ffe100;--red:#ff9a8f}
@@ -128,11 +133,21 @@ article:hover .clip{transform:perspective(700px) translateY(-6px) rotateX(var(--
 @keyframes trick{0%{transform:scale(.3) rotate(-6deg);opacity:0}15%{transform:scale(1.15) rotate(-3deg);opacity:1}25%{transform:scale(1) rotate(-3deg)}75%{opacity:1}100%{transform:translateY(-50px) rotate(-3deg);opacity:0}}
 </style>
 <main class="band">
+<section id="qa" hidden><h2>Add your first clip</h2><form id="qf" novalidate><label>What happened?<input id="qw" maxlength="140" placeholder="He falls off his chair laughing" autocomplete="off" enterkeyhint="next"></label><label>Who?<input id="qs" maxlength="40" placeholder="Streamer name" autocomplete="off" enterkeyhint="done"></label><button class="main">Save my first clip</button><p id="qm" role="status">You can also paste a stream link in the first box.</p></form></section>
+<section id="ready" hidden><p><b>Nice, your clip is saved.</b> It is on the big screens in your city now.</p><div><button id="rc" class="main">See it in the city</button><button id="ra">Add another</button></div></section>
+<style>#qa,#ready{margin:20px 0 4px;padding:20px 22px 22px;background:#0b1d26;border-left:4px solid var(--acc)}#qa h2{margin:0 0 14px;font-size:clamp(26px,4vw,34px)}#qf{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr) auto;gap:12px;align-items:end}#qf label{grid-column:auto;font-size:16px}#qf input{min-height:52px;font-size:18px}#qf button{min-height:52px;font-size:18px;padding-inline:26px}#qm{grid-column:1/-1;margin:0;color:var(--soft);font-size:15px}#qm.bad{color:var(--red);font-weight:700}@media(max-width:700px){#qf{grid-template-columns:minmax(0,1fr)}}#ready{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}#ready p{margin:0;font-size:17px}#ready div{display:flex;gap:8px;flex-wrap:wrap}
+.fresh header:not(.play){height:clamp(430px,62vh,620px)}.fresh .tabs,.fresh #today,.fresh .find,.fresh .hud .goal,.fresh #gu,.fresh #gt{display:none}.fresh header:not(.play)::before{inset:12px}.fresh #spd{bottom:26px}
+#f.slim .x,#f.np .p{display:none}#f .w#more{justify-self:start;grid-column:1/-1}</style>
 <section id="today" aria-label="Today"><div class="st"><b id="sn">0</b><div><span id="sw">day streak</span><ol id="sd7"></ol></div></div><button class="job" id="j1"></button><button class="job" id="j2"></button><button class="job" id="j3"></button><button class="job" id="j4" hidden></button></section>
 <div class="find"><input id="q" type="search" placeholder="Search clips" aria-label="Search clips"><select id="who" aria-label="Streamer"><option value="">All streamers</option></select><button id="spin" class="main">Pick my next clip</button></div>
 <div id="grid"></div>
 <section id="ww" hidden><h2 id="wt"></h2><div class="two"><div><h3>Average views per clip, by streamer</h3><div id="w1"></div></div><div><h3>Views of each clip, oldest to newest</h3><div class="cols" id="w2"></div><p class="ends"><span id="we1"></span><span id="we2"></span></p><p id="w3"></p></div></div><div id="bt"><h2 id="btt"></h2><div class="two"><div><h3>Average views by day posted</h3><div id="b1"></div></div><div><h3>Average views by time posted</h3><div id="b2"></div></div></div></div></section>
-<section id="about"><h2>What is ClipRamp?</h2><p>ClipRamp is a free planner for clippers. Save the stream moments you want to clip, move each one from To record to Posted, and add your views to see which clips work best.</p><p>Your clips turn Rare, Epic and Legendary as they get views, and they show up on the big screens of a 3D city you can explore. Drive or walk anywhere, swap cars, race, fly off the mega ramp and lose the cops. More views unlock new cars and worlds. There is no sign-up, and your list stays in your own browser.</p></section>
+<section id="ap" hidden><img src="icon.png" alt="" width="60" height="60"><p><b>Get the ClipRamp app</b>Free, full screen, and it works with no internet.</p><div><button id="apg" class="main">Get the app</button><button id="apn">No thanks</button></div></section>
+<dialog id="apd" class="mini" aria-labelledby="aph"><h2 id="aph">Get the ClipRamp app</h2><ol id="aps"></ol><div id="apc" hidden><p>The app on iPhone starts with an empty list, so copy your clips first.</p><button id="apk">Copy my clips</button><p id="apm" role="status"></p></div><div><button id="apx" class="main">Got it</button></div></dialog>
+<style>#ap{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;margin:28px 0 0;padding:16px 20px;background:#0b1d26}#ap p{margin:0;flex:1 1 220px;color:var(--soft)}#ap b{display:block;color:var(--ink);font-size:20px;line-height:1.2}#ap div{display:flex;gap:8px;flex-wrap:wrap}#aps{margin:0 0 18px;padding-left:24px;font-size:17px;display:grid;gap:10px}#apd #apc{display:block;margin-bottom:16px;padding:14px 16px;background:#0b1d26}#apd #apc[hidden]{display:none}#apd #apc p{font-size:15px;margin:0 0 10px}#apd #apm{margin:10px 0 0}#apd #apm:empty{display:none}
+header:not(.play){padding-top:max(28px,calc(env(safe-area-inset-top) + 14px))}#toast{bottom:max(20px,calc(env(safe-area-inset-bottom) + 10px))}.app body{overscroll-behavior-y:none}
+#cy{padding:0}#cbar{margin-top:env(safe-area-inset-top)}#ctop{margin-top:env(safe-area-inset-top)}#cy.touch #cjob,#cy.touch #cmap,#cy.touch #cspd{margin-top:env(safe-area-inset-top)}#cbtn,#cstick i,#cstick u{margin-bottom:env(safe-area-inset-bottom)}</style>
+<section id="about"><h2>What is ClipRamp?</h2><p>ClipRamp is a free planner for clippers. Save the stream moments you want to clip, move each one from To record to Posted, and add your views to see which clips work best.</p><p>Your clips turn Rare, Epic and Legendary as they get views, and they show up on the big screens of a 3D city you can explore. Drive or walk anywhere, swap cars, race, deliver pizzas, fly off the mega ramp and lose the cops. More views unlock new cars and worlds. There is no sign-up, and your list stays in your own browser.</p></section>
 <p class="note">Your clips are saved only in this browser, so nobody else can see them. Clearing your browser data erases them. Use Settings to make a backup or move to another device.</p>
 </main>
 <style>
@@ -153,17 +168,18 @@ textarea{min-height:76px;resize:vertical;display:block}
 <div class="w tih"><button type="button" id="ti" aria-expanded="false">Give me title ideas</button><div id="tip" hidden><label>What happens?<input id="tiw" maxlength="80" placeholder="Like: falls off his chair"></label><div id="til"></div><p id="tin"></p><button type="button" id="tim">More ideas</button></div></div>
 <label>Streamer<input id="streamer" list="names" maxlength="40" placeholder="Streamer name"><datalist id="names"></datalist></label>
 <label>Step<select id="stage"><option value="record">To record</option><option value="edit">To edit</option><option value="ready">Ready to post</option><option value="posted">Posted</option></select></label>
-<label class="w">Stream link<input id="url" inputmode="url" placeholder="https://www.youtube.com/watch?v=…"></label>
-<label>Starts at<input id="start" placeholder="23:38"></label>
-<label>Ends at<input id="end" placeholder="24:10"></label>
-<label class="w">Notes<textarea id="notes" maxlength="1000"></textarea></label>
-<label class="t">YT views<input id="yt" inputmode="numeric"></label>
-<label class="t">TT views<input id="tt" inputmode="numeric"></label>
-<label class="t">IG views<input id="ig" inputmode="numeric"></label>
-<label>Likes<input id="likes" inputmode="numeric"></label>
-<label>Stayed to watch %<input id="stay" inputmode="decimal"></label>
-<label class="w">Day you posted it<input id="pday" type="date"></label>
-<label class="w">Link to your post<input id="post" inputmode="url" placeholder="https://youtube.com/shorts/…"></label>
+<button type="button" id="more" class="w">More options</button>
+<label class="w x">Stream link<input id="url" inputmode="url" placeholder="https://www.youtube.com/watch?v=…"></label>
+<label class="x">Starts at<input id="start" placeholder="23:38"></label>
+<label class="x">Ends at<input id="end" placeholder="24:10"></label>
+<label class="w x">Notes<textarea id="notes" maxlength="1000"></textarea></label>
+<label class="t p">YT views<input id="yt" inputmode="numeric"></label>
+<label class="t p">TT views<input id="tt" inputmode="numeric"></label>
+<label class="t p">IG views<input id="ig" inputmode="numeric"></label>
+<label class="p">Likes<input id="likes" inputmode="numeric"></label>
+<label class="p">Stayed to watch %<input id="stay" inputmode="decimal"></label>
+<label class="w p">Day you posted it<input id="pday" type="date"></label>
+<label class="w p">Link to your post<input id="post" inputmode="url" placeholder="https://youtube.com/shorts/…"></label>
 <p id="err" role="alert" hidden></p>
 <div class="end"><button class="main" id="save">Save</button><button type="button" id="cancel">Cancel</button><button type="button" id="del">Delete</button></div>
 </form></dialog>
@@ -180,6 +196,7 @@ textarea{min-height:76px;resize:vertical;display:block}
 <label class="w sw"><span>Less motion<small>Stops the moving city and flashes. Driving still moves.</small></span><input type="checkbox" id="c-still"></label>
 <p id="se" class="w2" role="status"></p>
 <div class="end"><button class="main" id="ss">Done</button></div>
+<button type="button" id="apb" class="w" style="grid-column:1/-1;justify-self:start">Get the app</button>
 <h3 class="w">Your clips</h3>
 <label class="w">Backup code<textarea id="code" spellcheck="false" placeholder="Paste a backup code here to bring your clips back"></textarea></label>
 <div class="end"><button type="button" id="bk">Copy my backup</button><button type="button" id="rs">Restore from code</button><button type="button" id="cx">Clear example clips</button><button type="button" id="so">Start over</button></div>
@@ -325,15 +342,16 @@ const fx=$('fx'),fc=fx.getContext('2d');let bits=[];
 const confetti=n=>{if(calm)return;const go=!bits.length;fx.width=innerWidth;fx.height=innerHeight;for(let i=0;i<n;i++)bits.push({x:innerWidth/2+(Math.random()-.5)*240,y:innerHeight*.6,a:(Math.random()-.5)*15,b:-7-Math.random()*13,r:Math.random()*6,c:CC[i%6],l:110});if(go)fall()};
 const fall=()=>{fc.clearRect(0,0,fx.width,fx.height);bits=bits.filter(p=>--p.l>0);for(const p of bits){p.x+=p.a;p.y+=p.b;p.b+=.42;p.a*=.985;p.r+=.2;fc.save();fc.translate(p.x,p.y);fc.rotate(p.r);fc.fillStyle=p.c;fc.fillRect(-6,-4*Math.cos(p.r*2),12,8*Math.cos(p.r*2));fc.restore()}if(bits.length)requestAnimationFrame(fall)};
 /* garage: cars and worlds open up as total views grow */
-const CARS=[['Sunny',0],['Red Line',5e3],['Stomper',15e3],['Glider',5e4],['Gold Rush',1e5],['Blast Off',1e6]],WORLDS=[['Sunset City',0],['Snow City',1e4],['Midnight Rain',5e4],['Moon City',1e5]];
+const CARS=[['Sunny',0],['Slice Mobile',2500],['Red Line',5e3],['Stomper',15e3],['Glider',5e4],['Gold Rush',1e5],['Neon Ninja',3e5],['Blast Off',1e6]],WORLDS=[['Sunset City',0],['Snow City',1e4],['Midnight Rain',5e4],['Moon City',1e5],['Candy City',2e5]];
 let eng=null,T0=-1,pick={},best=0,pics=null;try{pick=JSON.parse(localStorage.getItem('clipramp-pick')||'{}')||{};best=+localStorage.getItem('clipramp-best2')||0}catch{}
+if(!pick.v){if(pick.car>=0)pick.car=[0,2,3,4,5,7][pick.car]??0;pick.v=2;try{localStorage.setItem('clipramp-pick',JSON.stringify(pick))}catch{}} /* two cars were added in between */
 const keepPick=()=>{try{localStorage.setItem('clipramp-pick',JSON.stringify(pick))}catch{}};
 const openN=(L,t)=>L.filter(x=>x[1]<=t).length,now3=(L,k)=>{const n=openN(L,Math.max(0,T0));return pick[k]>=0&&pick[k]<n?pick[k]:n-1};
 const zoom=()=>{if(eng)eng.boost();else boost=1};
 const tier=c=>c.stage!=='posted'?0:views(c)>=25e3?3:views(c)>=5e3?2:views(c)>=1e3?1:0,TN=['','Rare','Epic','Legendary'];
 let car0=-1,world0=-1,paint0=-1,tab0='';
 const art=(c,plain)=>({id:c.id,n:views(c),t:c.title.replace(/#\S+/g,'').trim()||c.title,s:short(c.streamer).toUpperCase(),c:color(c.streamer),v:views(c)&&!plain?kk(views(c))+' views':''});
-function sync(){if(!eng)return;const c=now3(CARS,'car'),w=now3(WORLDS,'world');const p=pick.paint>0&&pick.paint<openN(PAINTS,Math.max(0,longest))?pick.paint:0;if(c!==car0||p!==paint0)eng.setCar(car0=c,paint0=p);if(w!==world0){eng.setWorld(world0=w);const R=document.documentElement.style;R.setProperty('--acc',['#ffb06a','#8fdcff','#3ff0ea','#ffc27a'][w]);R.setProperty('--hot',['#ff6257','#5b9dff','#ff4d79','#ff8a3c'][w])}eng.goal(kk(goal));eng.plate(pl()||nm().replace(/^@/,'').slice(0,9)||'CLIP');
+function sync(){if(!eng)return;const c=now3(CARS,'car'),w=now3(WORLDS,'world');const p=pick.paint>0&&pick.paint<openN(PAINTS,Math.max(0,longest))?pick.paint:0;if(c!==car0||p!==paint0)eng.setCar(car0=c,paint0=p);if(w!==world0){eng.setWorld(world0=w);const R=document.documentElement.style;R.setProperty('--acc',['#ffb06a','#8fdcff','#3ff0ea','#ffc27a','#ff9de2'][w]);R.setProperty('--hot',['#ff6257','#5b9dff','#ff4d79','#ff8a3c','#ff5fb0'][w])}eng.goal(kk(goal));eng.plate(pl()||nm().replace(/^@/,'').slice(0,9)||'CLIP');
  eng.clips([...clips].sort((a,b)=>views(b)-views(a)).slice(0,24).map(c=>art(c)));if(calm)eng.render()}
 function onTotal(t){const a=T0<0?null:[openN(CARS,T0),openN(WORLDS,T0)];T0=t;const n=[...CARS,...WORLDS].map(x=>x[1]).filter(x=>x>t).sort((a,b)=>a-b)[0];
  $('gu').textContent=n?`Next unlock at ${kk(n)}: ${[...CARS,...WORLDS].filter(x=>x[1]===n).map(x=>x[0]).join(' and ')}`:'Everything is unlocked';
@@ -376,7 +394,7 @@ function when(P){const Q=P.filter(c=>c.posted&&Date.now()-c.posted>DAY),one=A=>A
  const D=avg(['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],d=>d.getDay()),b=[...D].sort((x,y)=>y.a-x.a)[0],used=D.filter(q=>q.c).length;$('b1').innerHTML=rows(D)+`<p class="ends"><span>${one(D)} Clips under a day old do not count yet.</span></p>`;
  $('btt').textContent=used<2?'Post on more days to find your best one':b.c>=2?`${b.n} is your best day so far`:`${b.n} looks good, but that is only 1 clip`;
  const R=Q.filter(real);if(R.length>=4){const T=avg(['Morning','Afternoon','Evening','Late night'],d=>{const h=d.getHours();return real({posted:+d})?h>=5&&h<12?0:h>=12&&h<17?1:h>=17&&h<22?2:3:9});$('b2').innerHTML=rows(T)+`<p class="ends"><span>${one(T)}</span></p>`}else $('b2').innerHTML=`<p class="ends"><span>Press Mark posted right when you post a clip. After ${4-R.length} more, your best time shows up here.</span></p>`}
-function draw(){
+function draw(){fresh();
  $('tabs').innerHTML=STEPS.map(([k,n])=>`<button role="tab" id="tab-${k}" data-k="${k}" aria-selected="${k===tab}"><b>${loaded?clips.filter(c=>c.stage===k).length:'–'}</b>${n}</button>`).join('');
  const names=[...new Set(clips.map(c=>c.streamer).filter(Boolean))].sort(),w=$('who').value;
  $('who').innerHTML='<option value="">All streamers</option>'+names.map(n=>`<option${n===w?' selected':''}>${esc(n)}</option>`).join('');
@@ -396,10 +414,18 @@ function draw(){
  ||`<div class="empty"><b>${q||$('who').value?'No clips match':'Nothing here yet'}</b>${q||$('who').value?'Try another search or streamer.':'Press “Add a clip” to put one here.'}${clips.length?'':'<br><button data-x="ex" class="main">Show me example clips</button>'}</div>`);
  $('grid').classList.toggle('deal',tab!==tab0);tab0=tab;daily();sync();
 }
+/* first clip: two boxes, nothing else */
+const fresh=()=>{const n=loaded&&!problem&&!clips.length;document.body.classList.toggle('fresh',n);$('qa').hidden=!n;if(n)$('ready').hidden=true};let qlink=null;
+const cut=t=>{const m=/https:\/\/\S+/.exec(t),u=m&&safe(m[0]);if(!u)return null;const s=/^(\d+)s?$/.exec(u.searchParams.get('t')||''),n=s?+s[1]:0,p=x=>String(x).padStart(2,'0');return{url:u.href,start:n?(n>=3600?(n/3600|0)+':'+p((n%3600)/60|0):(n/60|0))+':'+p(n%60):'',rest:t.replace(m[0],'').trim()}};
+$('qw').oninput=()=>{const l=cut($('qw').value);if(l){qlink=l;$('qw').value=l.rest;$('qm').className='';$('qm').textContent=`Got the link${l.start?' at '+l.start:''}. Now say what happened.`}};
+$('qf').onsubmit=async e=>{e.preventDefault();const t=$('qw').value.trim(),s=$('qs').value.trim(),no=(m,k)=>{$('qm').className='bad';$('qm').textContent=m;$(k).focus()};if(!t)return no('Say what happened first.','qw');if(!s)return no('Add the streamer name.','qs');
+ const ok=await put(Date.now().toString(36)+Math.random().toString(36).slice(2,6),{at:Date.now(),title:t,streamer:s,stage:'record',url:qlink?.url||'',start:qlink?.start||'',end:'',notes:'',post:''});if(!ok)return;qlink=null;$('qf').reset();$('qm').className='';tab='record';draw();$('ready').hidden=false;$('rc').hidden=!eng;$('rc').focus({preventScroll:true});beep('win');confetti(160)};
+$('rc').onclick=()=>{$('ready').hidden=true;$('drive').click()};$('ra').onclick=()=>{$('ready').hidden=true;open()};
 function open(id,vals){edit=id||null;const c=vals||clips.find(x=>x.id===id)||{stage:tab};
  [...TXT,...NUM].forEach(k=>$(k).value=c[k]??(k==='stage'?'record':''));
- $('pday').value=c.pday??(c.posted?ymd(c.posted):'');$('dh').textContent=id?'Edit clip':'Add a clip';$('del').hidden=!id;$('err').hidden=true;$('tip').hidden=true;$('tiw').value='';$('ti').setAttribute('aria-expanded','false');if(!$('dlg').open)$('dlg').showModal()}
-const bad=(m,k)=>{$('err').textContent=m;$('err').hidden=false;$(k).focus()};
+ slim(!id&&!vals);$('pday').value=c.pday??(c.posted?ymd(c.posted):'');$('dh').textContent=id?'Edit clip':'Add a clip';$('del').hidden=!id;$('err').hidden=true;$('tip').hidden=true;$('tiw').value='';$('ti').setAttribute('aria-expanded','false');stg();if(!$('dlg').open)$('dlg').showModal()}
+const slim=v=>{$('f').classList.toggle('slim',v);$('more').hidden=!v},stg=()=>$('f').classList.toggle('np',$('stage').value!=='posted');$('more').onclick=()=>{slim(false);$('start').focus()};$('stage').addEventListener('change',stg);
+const bad=(m,k)=>{if($(k).offsetParent===null){slim(false);$('f').classList.remove('np')}$('err').textContent=m;$('err').hidden=false;$(k).focus()};
 $('f').onsubmit=async e=>{e.preventDefault();const o=clips.find(x=>x.id===edit),d=o?{...strip(o)}:{at:Date.now()};
  for(const k of TXT)d[k]=$(k).value.trim();
  if(!d.title)return bad('Give the clip a title.','title');
@@ -456,6 +482,17 @@ $('rs').onclick=()=>{let a;try{a=load($('code').value.trim())}catch{return $('se
  const old=[...store];a.forEach(([i,d])=>store.set(i,d));flush();$('sd').close();toast(a.length+(a.length===1?' clip':' clips')+' brought back',()=>{store.clear();old.forEach(([i,d])=>store.set(i,d));flush()})};
 
 
+/* phone app: put ClipRamp on the home screen, works with no internet */
+{let ask=null;const app=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true,ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),phone=ios||/Android/.test(navigator.userAgent),had=()=>{try{return localStorage.getItem('clipramp-app')==='no'}catch{return false}};
+document.documentElement.classList.toggle('app',app);const paint=()=>{$('ap').hidden=app||had()||!(phone||ask);$('apb').hidden=app};paint();
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;paint()});addEventListener('appinstalled',()=>{ask=null;$('ap').hidden=$('apb').hidden=true;$('apd').open&&$('apd').close();toast('ClipRamp is on your device now')});
+const get=async()=>{if($('sd').open)$('sd').close();if(ask){const a=ask;ask=null;a.prompt();try{await a.userChoice}catch{}paint();return}
+ $('aps').innerHTML=(ios?['Open ClipRamp in <b>Safari</b> if you are not in it already.','Press the <b>Share</b> button (the square with an arrow).','Scroll down and press <b>Add to Home Screen</b>, then <b>Add</b>.']:phone?['Press the <b>three dots</b> menu in your browser.','Press <b>Install app</b> or <b>Add to Home screen</b>.','Press <b>Install</b> or <b>Add</b>.']:['Use <b>Chrome</b> or <b>Edge</b> on your computer.','Press the <b>install icon</b> at the end of the address bar.','Press <b>Install</b>.']).map(x=>`<li>${x}</li>`).join('');$('apc').hidden=!(ios&&clips.length);$('apm').textContent='';$('apd').showModal()};
+$('apg').onclick=$('apb').onclick=get;$('apn').onclick=()=>{try{localStorage.setItem('clipramp-app','no')}catch{}$('ap').hidden=true;toast('You can still get it in Settings')};$('apx').onclick=()=>$('apd').close();
+$('apk').onclick=async()=>{try{await navigator.clipboard.writeText(text());$('apm').textContent='Copied. In the app, open Settings, paste it in and press Restore.'}catch{$('apm').textContent='Could not copy. Use Copy my backup in Settings.'}};
+if(new URLSearchParams(location.search).has('add')){try{history.replaceState(null,'',location.pathname)}catch{}clips.length?open():$('qw').focus()}
+if('serviceWorker'in navigator&&location.protocol==='https:'||location.hostname==='127.0.0.1')navigator.serviceWorker?.register('sw.js').catch(()=>{});
+try{navigator.storage?.persist?.()}catch{}}
 const sound=()=>{const on=cfg.music||cfg.sfx;$('snd').textContent=on?'Sound on':'Sound off';$('snd').setAttribute('aria-pressed',String(on))};sound();
 $('snd').onclick=()=>{const on=!(cfg.music||cfg.sfx);cfg.music=cfg.sfx=on;saveCfg();sound();beep('whoosh')};
 let busy=false;$('spin').onclick=()=>{if(busy||!loaded)return;$('q').value='';$('who').value='';tab=['ready','edit','record'].find(k=>clips.some(c=>c.stage===k&&k===tab))||['record','edit','ready'].find(k=>clips.some(c=>c.stage===k))||tab;draw();
@@ -506,11 +543,11 @@ $('sh2').onclick=async()=>{try{await navigator.clipboard.write([new ClipboardIte
 $('sh3').onclick=()=>share(shc,45);$('sh4').onclick=()=>$('shd').close();
 
 /* challenge a friend: the score travels inside the link */
-const SITE='https://clipramp.github.io/',DK={jump:[s=>`jumped ${s} m on the Mega Ramp`,3000],race:[s=>`finished the Street Race in ${s} s`,9999],run:[s=>`finished Clip Run with ${s} s left`,300],away:[s=>`lost the cops in ${s} s`,9999],ring:[s=>`flew the Ring Run in ${s} s`,9999]};
+const SITE='https://clipramp.github.io/',DK={jump:[s=>`jumped ${s} m on the Mega Ramp`,3000],race:[s=>`finished the Street Race in ${s} s`,9999],run:[s=>`finished Clip Run with ${s} s left`,300],away:[s=>`lost the cops in ${s} s`,9999],ring:[s=>`flew the Ring Run in ${s} s`,9999],pizza:[s=>`delivered ${s} ${s===1?'pizza':'pizzas'} on the Pizza Run`,199]};
 let chu='';function dareOut(k,s){if(!DK[k]||!s)return;const n=nm().trim().slice(0,24);chu=SITE+'#beat='+k+'.'+String(s).replace('.','_')+(n?'.'+encodeURIComponent(n):'');$('cht').textContent=`I ${DK[k][0](s)} in ClipRamp. Can you beat me?`;$('chl').value=chu;$('chm').textContent=n?`Your friend will see your name: ${n}`:'Add your @ in Settings if you want your name on it.';$('chs').hidden=!navigator.share;$('chd').showModal()}
 $('chc').onclick=async()=>{try{await navigator.clipboard.writeText($('cht').textContent+' '+chu);$('chm').textContent='Copied. Send it to a friend.'}catch{$('chl').select();$('chm').textContent='Copy the link in the box.'}};
 $('chs').onclick=async()=>{try{await navigator.share({text:$('cht').textContent,url:chu})}catch(e){if(e?.name!=='AbortError')$('chm').textContent='Sharing is blocked here. Copy the link instead.'}};$('chx').onclick=()=>$('chd').close();
-const dareIn=()=>{const m=/^#beat=(jump|race|run|away|ring)\.(\d{1,5}(?:_\d)?)(?:\.(.*))?$/.exec(location.hash);if(!m||!eng?.city?.dare)return;try{history.replaceState(null,'',location.pathname+location.search)}catch{}const k=m[1],s=+m[2].replace('_','.');let n='';try{n=decodeURIComponent(m[3]||'')}catch{}n=n.replace(/[^\p{L}\p{N} @._-]/gu,'').trim().slice(0,24)||'Your friend';if(!(s>0&&s<=DK[k][1]))return;$('beh').textContent=`${n} dares you!`;$('bep').textContent=`${n} ${DK[k][0](s)}. Can you beat that?`;$('be1').onclick=()=>{$('bed').close();eng.city.dare({k,s,n});city()};$('be2').onclick=()=>$('bed').close();$('bed').showModal()};
+const dareIn=()=>{const m=/^#beat=(jump|race|run|away|ring|pizza)\.(\d{1,5}(?:_\d)?)(?:\.(.*))?$/.exec(location.hash);if(!m||!eng?.city?.dare)return;try{history.replaceState(null,'',location.pathname+location.search)}catch{}const k=m[1],s=+m[2].replace('_','.');let n='';try{n=decodeURIComponent(m[3]||'')}catch{}n=n.replace(/[^\p{L}\p{N} @._-]/gu,'').trim().slice(0,24)||'Your friend';if(!(s>0&&s<=DK[k][1]))return;$('beh').textContent=`${n} dares you!`;$('bep').textContent=`${n} ${DK[k][0](s)}. Can you beat that?`;$('be1').onclick=()=>{$('bed').close();eng.city.dare({k,s,n});city()};$('be2').onclick=()=>$('bed').close();$('bed').showModal()};
 /* settings window */
 const fillSet=()=>{$('cname').value=nm();$('cplate').value=pl();$('cgoal').value=cfg.goal?cfg.goal.toLocaleString('en-US'):'';$('gfx-'+cfg.gfx).checked=true;$('c-music').checked=cfg.music;$('c-sfx').checked=cfg.sfx;$('c-still').checked=calm;$('c-still').disabled=sysCalm;$('se').textContent=''};
 $('set').onclick=()=>{fillSet();$('code').value='';$('sd').showModal()};
@@ -529,7 +566,7 @@ let sure=0;$('so').onclick=()=>{if(Date.now()-sure>6000){sure=Date.now();$('so')
  sure=0;$('so').textContent='Start over';const old=[...store],n=nm(),p=pl(),g=cfg.goal,put2=(a,b)=>{try{localStorage.setItem('clip-planner-name',a);localStorage.setItem('clip-planner-plate',b)}catch{}nm()};store.clear();put2('','');cfg.goal=0;saveCfg();flush();$('sd').close();toast('Everything erased',()=>{old.forEach(([i,d])=>store.set(i,d));put2(n,p);cfg.goal=g;saveCfg();flush()})};
 /* start the 3D world; the flat road is the backup */
 const add=u=>new Promise((r,j)=>{const s=document.createElement('script');s.src=u;s.onload=r;s.onerror=j;document.head.append(s)});
-(async()=>{let cv=$('road');try{await add('city.js?v=cf64da');await add('world.js?v=cf64da');await add('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js');
+(async()=>{let cv=$('road');try{await add('city.js?v=4af39e');await add('world.js?v=4af39e');await add('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js');
  eng=window.makeWorld(cv,{city:{sfx:()=>cfg.sfx,music:()=>cfg.music,leave:()=>outCity(),party:()=>confetti(140),calm:()=>calm,share:dareOut,photo:photoOut,daily:()=>daily()},onScore:n=>{$('gs').textContent=n.toLocaleString('en-US')},onTrick:(w,p)=>{const g=$('gp');g.textContent=p?`${w} +${p}`:w;g.className='';void g.offsetWidth;g.className='hit';if(p>=40){[0,4,7,12].forEach((n,i)=>zap(midi(72+n),midi(72+n),.16,'square',.035,i*.06));if(p>=100)confetti(60)}else if(!p)zap(160,90,.2,'square',.05)},onGap:m=>{$('gg').textContent=m===null?'You passed your ghost!':m>=0?`${m} m ahead of your ghost`:`${-m} m behind your ghost`},onCoin:n=>{const g=$('gs');g.classList.remove('pop');void g.offsetWidth;g.classList.add('pop');const s=midi(76+[0,2,4,7,9,12][n%6]);zap(s,s,.12,'square',.035)},onHit:n=>{lives(n);zap(180,40,.4,'sawtooth',.14);const f=$('flash');f.classList.remove('on');void f.offsetWidth;f.classList.add('on')},onEnd:over})}
  catch(e){console.warn('3D is off',e);eng=null;const n=cv.cloneNode();cv.replaceWith(n);$('drive').hidden=$('ramp').hidden=$('gar').hidden=true;return road2d(n)}
  eng.quality(cfg.gfx);$('spd').hidden=false;sync();daily();dareIn();addEventListener('hashchange',dareIn);document.fonts?.ready.then(()=>{eng.fonts();if(calm)eng.render()});
